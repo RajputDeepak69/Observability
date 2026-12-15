@@ -1,0 +1,97 @@
+# Server Monitoring — Fundamentals, Prometheus & Grafana
+
+---
+
+## Overview
+
+Server monitoring is an important part of system administration and DevOps. It helps us understand the health, performance, availability, and resource utilization of servers and applications.
+
+Before working with monitoring tools such as **Prometheus** and **Grafana**, it is important to understand the fundamentals of monitoring, what information we collect, and how that information helps us identify problems.
+
+These notes follow a progressive learning path, starting with basic monitoring concepts and moving towards modern monitoring systems.
+
+---
+
+## 1. What is Monitoring?
+
+Monitoring is the continuous process of collecting, tracking, and analyzing information about systems and applications.
+
+It helps us understand:
+- Whether a server is running.
+- How much CPU and memory it is using.
+- Whether disk space is running out.
+- How much network traffic it handles.
+- Whether applications are responding correctly.
+- Whether system performance is degrading.
+
+**Example:**
+A server may be running, but its CPU utilization could remain at `95%`.
+- Without monitoring, we might only discover the problem when users start experiencing slow applications.
+- With monitoring, we can identify unusual resource utilization before it becomes a bigger issue.
+
+> **Key idea:** Monitoring provides visibility into what is happening inside our infrastructure.
+
+---
+
+## 2. Why Do We Need Monitoring?
+
+As infrastructure grows, manually checking every server becomes difficult. Monitoring helps with:
+
+1. **Availability:** Knowing whether servers and services are operational.
+2. **Performance:** Identifying slow responses and resource bottlenecks.
+3. **Resource utilization:** Understanding CPU, memory, disk, and network usage.
+4. **Troubleshooting:** Finding potential causes of system failures.
+5. **Capacity planning:** Understanding when additional resources may be required.
+6. **Alerting:** Notifying administrators when important conditions are detected.
+7. **Reliability:** Identifying recurring issues and reducing service interruptions.
+
+**Example:**
+If disk usage keeps increasing over several days, monitoring can help identify the trend before the disk becomes full.
+
+---
+
+## 3. What Do We Monitor on a Server?
+
+Server monitoring generally focuses on four major resource areas:
+
+### CPU
+CPU monitoring helps us understand how much processing capacity is being used.
+- **Important metrics:**
+  - CPU utilization.
+  - User and system CPU time.
+  - Idle CPU time.
+  - CPU load averages.
+  - CPU usage per core.
+- **Example:** Consistently high CPU utilization may indicate excessive workloads, inefficient processes, or insufficient computing capacity.
+
+### Memory
+Memory monitoring helps identify how much RAM is being used by the operating system and applications.
+- **Important metrics:**
+  - Total memory.
+  - Used memory.
+  - Available memory.
+  - Memory utilization.
+  - Swap usage.
+- **Example:** High memory pressure may cause applications to slow down or trigger swapping.
+
+### Disk
+Disk monitoring helps us understand storage capacity and disk performance.
+- **Important metrics:**
+  - Total disk capacity.
+  - Used and available space.
+  - Disk utilization.
+  - Read and write operations.
+  - Disk I/O throughput.
+  - I/O latency.
+- **Example:** A server running out of disk space may fail to write logs or store application data.
+
+### Network
+Network monitoring helps us understand communication between systems.
+- **Important metrics:**
+  - Bytes received and transmitted.
+  - Packets received and transmitted.
+  - Network errors.
+  - Dropped packets.
+  - Network throughput.
+- **Example:** High network traffic or packet drops may affect application performance.
+
