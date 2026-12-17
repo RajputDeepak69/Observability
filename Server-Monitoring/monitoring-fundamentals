@@ -283,3 +283,96 @@ Linux Server
 ```
 
 ---
+
+## 10. Introduction to Grafana
+
+**Grafana** is an open-source platform for querying, visualizing, and monitoring data from different sources. It turns collected metrics into dashboards, graphs, and visual representations.
+
+### What Grafana Does
+- Connects to data sources.
+- Queries monitoring information.
+- Displays metrics through panels and dashboards.
+- Helps identify trends and unusual behaviour.
+- Supports alerting and notifications.
+
+### Important Concepts
+- **Data Sources:** Where Grafana retrieves its data (e.g., Prometheus, Loki, InfluxDB, Elasticsearch).
+- **Dashboards:** A collection of visualizations used to monitor a system (e.g., a Linux server dashboard containing CPU, memory, disk, and network panels).
+- **Panels:** An individual visualization inside a dashboard (e.g., CPU utilization graph, memory usage gauge, network traffic chart, disk utilization table).
+- **Variables:** Allow dashboards to be reused across different servers, environments, or services (e.g., switching between multiple monitored instances).
+
+### Grafana Architecture
+
+```text
+Prometheus
+     |
+ Metrics Queries
+     |
+  Grafana
+     |
+ Dashboards
+     |
+ Graphs / Panels
+```
+
+> **Key idea:** Prometheus collects and stores metrics, while Grafana helps us visualize and analyze them.
+
+---
+
+## 11. Prometheus vs Grafana
+
+These tools are commonly used together, but they have different responsibilities:
+
+| Feature | Prometheus | Grafana |
+| :--- | :--- | :--- |
+| **Primary purpose** | Metrics monitoring | Data visualization |
+| **Data collection** | Scrapes metrics | Queries data sources |
+| **Data storage** | Built-in time-series database | Generally relies on external data sources |
+| **Query language** | PromQL | Depends on data source |
+| **Dashboards** | Basic expression graphing | Advanced dashboards |
+| **Alerting** | Rule evaluation and Alertmanager | Grafana Alerting |
+| **Common use** | Collect and analyze metrics | Visualize and monitor metrics |
+
+**Simple understanding:**
+- **Prometheus answers:** *What metrics are being collected, and what do they indicate?*
+- **Grafana answers:** *How can we visualize and understand those metrics?*
+
+---
+
+## 12. The RED and USE Methods
+
+These are useful frameworks for deciding what to monitor:
+
+### RED Method
+Commonly used for monitoring **applications and services**:
+- **Rate:** How many requests are being processed?
+- **Errors:** How many requests are failing?
+- **Duration:** How long do requests take?
+
+### USE Method
+Commonly used for monitoring **infrastructure resources**:
+- **Utilization:** How much of a resource is being used?
+- **Saturation:** How much work is waiting because a resource is overloaded?
+- **Errors:** How many errors are occurring?
+
+**Example:** For a Linux server:
+- CPU utilization indicates resource usage.
+- CPU run queue indicates contention (saturation).
+- Network errors indicate communication problems.
+
+> These methods help avoid monitoring random metrics without understanding their purpose.
+
+---
+
+## 13. Common Monitoring Challenges
+
+1. **High resource usage:** CPU, memory, or disk usage becomes unusually high.
+2. **Missing metrics:** An exporter or monitoring target stops exposing data.
+3. **Network issues:** Prometheus cannot reach a target.
+4. **Incorrect thresholds:** Alerts trigger too frequently or fail to detect problems.
+5. **High cardinality:** Too many unique metric label combinations increase storage and query costs.
+6. **Storage growth:** Time-series data consumes increasing disk space.
+7. **Monitoring overhead:** Excessive scraping and expensive queries can affect system performance.
+8. **Alert fatigue:** Too many low-value notifications make important alerts easier to miss.
+
+---
